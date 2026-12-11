@@ -1,3 +1,4 @@
+import os
 from abc import ABC, abstractmethod
 
 from partida import Partida
@@ -10,6 +11,10 @@ class Almacen(ABC):
     def guardar(self, partidas: list[Partida]) -> None:
         """Guarda todas las partidas, sustituyendo lo que hubiera antes."""
 
+    @abstractmethod
+    def cargar(self) -> list[Partida]:
+        """Devuelve las partidas guardadas. Si no hay nada guardado, una lista vacía."""
+
 
 class AlmacenEnMemoria(Almacen):
     """Guarda en una lista del propio programa (RAM). Al cerrar el programa, se pierde."""
@@ -21,6 +26,9 @@ class AlmacenEnMemoria(Almacen):
     def guardar(self, partidas: list[Partida]) -> None:
         self.guardadas = list(partidas)  # una copia de cómo está la lista ahora
         self.escrituras += 1
+
+    def cargar(self) -> list[Partida]:
+        return list(self.guardadas)
 
 
 class AlmacenCsv(Almacen):
@@ -40,3 +48,15 @@ class AlmacenCsv(Almacen):
                 archivo.write(f"{p.jugador};{p.puntos};{p.duracion}\n")
         # al salir del "with", el archivo se cierra y los datos quedan en disco
         self.escrituras += 1
+
+    def cargar(self) -> list[Partida]:
+        if not os.path.exists(self.ruta):
+            return []  # primera vez: todavía no hay nada guardado
+        partidas = []
+        with open(self.ruta, encoding="utf-8") as archivo:
+            next(archivo)  # saltar la cabecera
+            for linea in archivo:
+                jugador, puntos, duracion = linea.rstrip("\n").split(";")
+                partidas.append(Partida.desde_texto(jugador, puntos, duracion))
+        # ¿y si una línea está mal? Eso es la sesión 23
+        return partidas

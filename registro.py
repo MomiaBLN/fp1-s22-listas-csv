@@ -36,6 +36,10 @@ class Registro:
         """Las partidas de un jugador, en orden de llegada."""
         return [p for p in self._partidas if p.jugador == jugador]
 
+    def abrir(self) -> None:
+        """Al arrancar el programa: recupera las partidas guardadas en el almacén."""
+        self._partidas = self._almacen.cargar()
+
     def cerrar(self) -> None:
         """Al salir del programa: guarda todas las partidas en el almacén (si no estaba ya guardado)."""
         if not self._guardar_cada_partida:

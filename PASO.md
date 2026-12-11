@@ -1,25 +1,17 @@
-# Paso 6 · ¿Cuánto cuesta guardar?
+# Extra · Cargar al arrancar
 
-**Actividad 3 · Puesta en común.**
+**Margen (si sobra tiempo).** Avance de la sesión 23.
 
 ```bash
-python cuanto_cuesta.py
-pytest tests/test_cuando_se_guarda.py
+git diff paso-6-cuanto-cuesta extra-cargar-al-arrancar
+rm -f mis_partidas.csv
+python main.py    # no hay nada guardado: registra el dictado y guarda
+python main.py    # recupera las 8 partidas del archivo
+pytest
 ```
 
-**Cuánto ocupa.** `mis_partidas.csv` ocupa 149 bytes. «Hugo» ocupa 4 bytes e «Íñigo», 7: la Í y la ñ ocupan 2 bytes cada una en UTF-8 (sesión 2).
+- La interfaz `Almacen` gana un verbo: `cargar()`. Las dos implementaciones lo cumplen.
+- `Registro.abrir()` sustituye la lista en memoria por lo que haya en el almacén.
+- Prueba de **ida y vuelta**: lo que se guarda es lo que se carga.
 
-**Cuándo se guarda.** Es la primera decisión de coste de la unidad, y es una opción de `Registro` (`guardar_cada_partida`):
-
-| Estrategia | Escrituras (8 partidas) | Si el programa se cuelga |
-|---|---|---|
-| Al salir | 1 | se pierde todo |
-| Cada partida | 8 | no se pierde nada |
-
-Con 2.000 partidas la diferencia ya se nota: guardar al salir son 2 ms y guardar cada partida, más de medio segundo, porque se reescribe el archivo entero cada vez (mide en el codespace; los tiempos cambian de una máquina a otra).
-
-Los tests nuevos de `tests/test_cuando_se_guarda.py` describen las dos estrategias, incluido qué pasa si nunca se llama a `cerrar()`.
-
-**Gancho:** «El próximo día el archivo no lo escribís vosotros: lo recibís con 200 partidas y algún error».
-
-Si sobra tiempo: `git switch extra-cargar-al-arrancar`
+Pregunta para el próximo día: ¿qué pasa si alguien edita `mis_partidas.csv` a mano y escribe `Zoe;abc;300`? Probadlo.
