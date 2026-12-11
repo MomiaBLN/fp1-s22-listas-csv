@@ -1,23 +1,18 @@
-# Paso 4 · Comportamiento I: la lista en memoria
+# Paso 5 · Comportamiento II: guardar en CSV
 
-**Actividad 1 · Programa y comparación.**
+**Actividad 2 · Guardar y comprobar.**
 
 ```bash
-git diff paso-3-tests paso-4-comportamiento-lista   # qué se ha programado
-pytest                                              # partida y registro en verde; CSV, aún en rojo
+git diff paso-4-comportamiento-lista paso-5-comportamiento-csv
+pytest            # todo en verde
 python main.py
+cat mis_partidas.csv
+wc -l mis_partidas.csv    # 9 líneas: cabecera y 8 partidas
 ```
 
-| Comportamiento | Dónde | Idea |
-|---|---|---|
-| Normas | `Partida.__post_init__` | una partida inválida no llega a existir (invariante) |
-| `desde_texto` | `Partida` | `int("abc")` lanza `ValueError`: el texto también pasa por las normas |
-| `registrar` | `Registro` | `try/except`: se descarta y el programa sigue |
-| `top` | `Registro` | `sorted` es estable: Íñigo va delante de Begoña porque llegó antes |
-| `de_jugador` | `Registro` | recorrer la lista y filtrar |
+- **Solo cambia `AlmacenCsv.guardar` y una línea de `main.py`.** `Registro` no se ha tocado: usa la interfaz `Almacen`, no sabe dónde se guarda.
+- Formato: cabecera, una línea por partida, `;` como separador y UTF-8.
+- Abrid `mis_partidas.csv` en el editor (clic en el explorador) y descargadlo para abrirlo con una hoja de cálculo. ¿Detecta el `;`? ¿Se ven bien las tildes?
+- Recuerdo de la sesión 6: la RAM se olvida al apagar; lo que debe sobrevivir necesita otro sitio.
 
-**Comparación:** 8 partidas. Top 3: Íñigo 9100, Begoña 9100 y Zoe 8800. ¿Quién ha puesto a Begoña delante?
-
-**Actividad 2 · La pregunta:** se cierra el programa y se vuelve a abrir. ¿Qué queda de las 8 partidas? Nada: `AlmacenEnMemoria` vive en la RAM del programa.
-
-Siguiente: `git switch paso-5-comportamiento-csv`
+Siguiente: `git switch paso-6-cuanto-cuesta`

@@ -1,10 +1,12 @@
-from almacen import AlmacenEnMemoria
+from almacen import AlmacenCsv
 from dictado import PARTIDAS_DICTADAS
 from registro import Registro
 
+RUTA = "mis_partidas.csv"
+
 
 def main():
-    registro = Registro(AlmacenEnMemoria())
+    registro = Registro(AlmacenCsv(RUTA))  # el único cambio: otro Almacen, el Registro no se entera
 
     for jugador, puntos, duracion in PARTIDAS_DICTADAS:
         if not registro.registrar(jugador, puntos, duracion):
@@ -18,7 +20,8 @@ def main():
 
     print("\nPartidas de Lucía:", [p.puntos for p in registro.de_jugador("Lucía")])
 
-    registro.cerrar()  # ¿dónde ha ido a parar? A la memoria del programa, que se acaba aquí
+    registro.cerrar()
+    print(f"\nGuardado en {RUTA}")
 
 
 if __name__ == "__main__":

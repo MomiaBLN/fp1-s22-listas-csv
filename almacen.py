@@ -30,4 +30,9 @@ class AlmacenCsv(Almacen):
         self.ruta = ruta
 
     def guardar(self, partidas: list[Partida]) -> None:
-        raise NotImplementedError("Paso 5: comportamiento (CSV)")
+        # "w": se crea el archivo o se sustituye entero. UTF-8 para que «Íñigo» se lea igual en todas partes.
+        with open(self.ruta, "w", encoding="utf-8", newline="") as archivo:
+            archivo.write(self.CABECERA + "\n")
+            for p in partidas:
+                archivo.write(f"{p.jugador};{p.puntos};{p.duracion}\n")
+        # al salir del "with", el archivo se cierra y los datos quedan en disco
