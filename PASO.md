@@ -1,13 +1,23 @@
-# Paso 0 · Inicio
+# Paso 1 · Modelo
 
-**Actividad 1 · Dictado (5 min).**
+**Actividad 1.** Enfoque semántico (sesión 13): el sustantivo es *partida*.
 
-Solo hay datos: `dictado.py` tiene las 10 partidas tal como se dictan, **como texto**. Todavía no hay programa.
+`partida.py` define `Partida` **solo con datos y su tipo**, sin comportamientos:
 
-Preguntas para el grupo:
+| Dato | Tipo | Por qué |
+|---|---|---|
+| `jugador` | `str` | un nombre es texto |
+| `puntos` | `int` | se comparan y se ordenan: tiene que ser un número, no `"4200"` |
+| `duracion` | `int` | segundos enteros |
 
-- ¿Qué es una partida? ¿Qué datos tiene y de qué tipo es cada uno?
-- ¿Qué partidas no deberían entrar en el registro? ¿Por qué?
-- ¿Dónde vamos a guardar las partidas mientras el programa está abierto?
+`frozen=True`: una partida terminada no cambia.
 
-Siguiente: `git switch paso-1-modelo`
+Para probar en la terminal:
+
+```python
+>>> from partida import Partida
+>>> Partida("Lucía", 4200, 610)
+>>> Partida("Zoe", "abc", 300)   # ¿la acepta? Todavía sí: no hay normas
+```
+
+Siguiente: `git switch paso-2-relaciones-e-interfaces`
