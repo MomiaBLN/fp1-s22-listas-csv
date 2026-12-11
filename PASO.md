@@ -1,18 +1,25 @@
-# Paso 5 · Comportamiento II: guardar en CSV
+# Paso 6 · ¿Cuánto cuesta guardar?
 
-**Actividad 2 · Guardar y comprobar.**
+**Actividad 3 · Puesta en común.**
 
 ```bash
-git diff paso-4-comportamiento-lista paso-5-comportamiento-csv
-pytest            # todo en verde
-python main.py
-cat mis_partidas.csv
-wc -l mis_partidas.csv    # 9 líneas: cabecera y 8 partidas
+python cuanto_cuesta.py
+pytest tests/test_cuando_se_guarda.py
 ```
 
-- **Solo cambia `AlmacenCsv.guardar` y una línea de `main.py`.** `Registro` no se ha tocado: usa la interfaz `Almacen`, no sabe dónde se guarda.
-- Formato: cabecera, una línea por partida, `;` como separador y UTF-8.
-- Abrid `mis_partidas.csv` en el editor (clic en el explorador) y descargadlo para abrirlo con una hoja de cálculo. ¿Detecta el `;`? ¿Se ven bien las tildes?
-- Recuerdo de la sesión 6: la RAM se olvida al apagar; lo que debe sobrevivir necesita otro sitio.
+**Cuánto ocupa.** `mis_partidas.csv` ocupa 149 bytes. «Hugo» ocupa 4 bytes e «Íñigo», 7: la Í y la ñ ocupan 2 bytes cada una en UTF-8 (sesión 2).
 
-Siguiente: `git switch paso-6-cuanto-cuesta`
+**Cuándo se guarda.** Es la primera decisión de coste de la unidad, y es una opción de `Registro` (`guardar_cada_partida`):
+
+| Estrategia | Escrituras (8 partidas) | Si el programa se cuelga |
+|---|---|---|
+| Al salir | 1 | se pierde todo |
+| Cada partida | 8 | no se pierde nada |
+
+Con 2.000 partidas la diferencia ya se nota: guardar al salir son 2 ms y guardar cada partida, más de medio segundo, porque se reescribe el archivo entero cada vez (mide en el codespace; los tiempos cambian de una máquina a otra).
+
+Los tests nuevos de `tests/test_cuando_se_guarda.py` describen las dos estrategias, incluido qué pasa si nunca se llama a `cerrar()`.
+
+**Gancho:** «El próximo día el archivo no lo escribís vosotros: lo recibís con 200 partidas y algún error».
+
+Si sobra tiempo: `git switch extra-cargar-al-arrancar`

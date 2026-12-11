@@ -5,9 +5,10 @@ from partida import Partida
 class Registro:
     """El registro de partidas: tiene muchas Partida (en una lista) y usa un Almacen para guardarlas."""
 
-    def __init__(self, almacen: Almacen):
+    def __init__(self, almacen: Almacen, guardar_cada_partida: bool = False):
         self._partidas: list[Partida] = []  # relación: un Registro TIENE 0..n partidas, en memoria
         self._almacen = almacen             # relación: un Registro USA un Almacen (cualquiera)
+        self._guardar_cada_partida = guardar_cada_partida  # ¿cuándo se guarda? (Actividad 3)
         self.descartadas = 0
 
     def __len__(self) -> int:
@@ -22,6 +23,8 @@ class Registro:
             self.descartadas += 1  # no cumple las normas: se descarta y el programa sigue
             return False
         self._partidas.append(partida)
+        if self._guardar_cada_partida:
+            self._almacen.guardar(self._partidas)  # seguro si el programa se cuelga, pero escribe muchas veces
         return True
 
     def top(self, n: int = 3) -> list[Partida]:
@@ -34,5 +37,6 @@ class Registro:
         return [p for p in self._partidas if p.jugador == jugador]
 
     def cerrar(self) -> None:
-        """Al salir del programa: guarda todas las partidas en el almacén."""
-        self._almacen.guardar(self._partidas)
+        """Al salir del programa: guarda todas las partidas en el almacén (si no estaba ya guardado)."""
+        if not self._guardar_cada_partida:
+            self._almacen.guardar(self._partidas)

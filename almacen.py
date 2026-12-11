@@ -16,9 +16,11 @@ class AlmacenEnMemoria(Almacen):
 
     def __init__(self):
         self.guardadas: list[Partida] = []
+        self.escrituras = 0  # cuántas veces se ha guardado: el coste
 
     def guardar(self, partidas: list[Partida]) -> None:
         self.guardadas = list(partidas)  # una copia de cómo está la lista ahora
+        self.escrituras += 1
 
 
 class AlmacenCsv(Almacen):
@@ -28,6 +30,7 @@ class AlmacenCsv(Almacen):
 
     def __init__(self, ruta: str):
         self.ruta = ruta
+        self.escrituras = 0  # cuántas veces se ha escrito el archivo: el coste
 
     def guardar(self, partidas: list[Partida]) -> None:
         # "w": se crea el archivo o se sustituye entero. UTF-8 para que «Íñigo» se lea igual en todas partes.
@@ -36,3 +39,4 @@ class AlmacenCsv(Almacen):
             for p in partidas:
                 archivo.write(f"{p.jugador};{p.puntos};{p.duracion}\n")
         # al salir del "with", el archivo se cierra y los datos quedan en disco
+        self.escrituras += 1
