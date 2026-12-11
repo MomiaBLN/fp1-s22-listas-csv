@@ -1,21 +1,17 @@
-# Paso 2 · Relaciones e interfaces
+# Paso 3 · Tests
 
-**Actividad 1.** Antes de programar nada, las piezas y cómo se relacionan. Solo **firmas**: cada método dice qué recibe, qué devuelve y qué promete, y lanza `NotImplementedError`.
+**Actividades 1 y 2.** Pruebas primero (sesión 16): definir «hecho» antes de construir. Las normas y los resultados esperados se convierten en tests.
 
-```
-                   usa (interfaz)
-  Registro ─────────────────────────▶ «interfaz» Almacen
-     │                                   guardar(partidas)
-     │ tiene 0..n                          ▲          ▲
-     ▼                                     │          │
-  Partida                      AlmacenEnMemoria    AlmacenCsv
-                                    (RAM)            (disco)
+```bash
+pytest          # todo en rojo: aún no hay comportamiento
 ```
 
-- **Registro tiene partidas:** una lista en memoria (`self._partidas`).
-- **Registro usa un Almacen:** no sabe si guarda en RAM o en disco. Recuerdo de la estación de carga (sesión 19): la norma es una interfaz y cada estrategia la implementa.
-- **Comportamientos (verbos):** `registrar`, `top`, `de_jugador`, `cerrar`, y en `Partida`, `desde_texto`.
+| Archivo | Qué comprueba |
+|---|---|
+| `tests/test_partida.py` | Las normas: puntos entre 0 y 9999, duración mayor que 0, nombre no vacío, texto que no es número |
+| `tests/test_registro.py` | 8 válidas y 2 descartadas, top 3 con empate por orden de llegada, partidas de un jugador, `cerrar` guarda |
+| `tests/test_almacen_csv.py` | Cabecera, `;`, UTF-8, una línea por partida, 9 líneas con el dictado |
 
-Pregunta: ¿qué tendría que cambiar en `Registro` para guardar en una base de datos? Nada: otra clase que implemente `Almacen` (sesión 24).
+Fijaos en los casos límite (0 y 9999) y en los de error («abc», «-20», nombre en blanco). Son los mismos tipos de casos de la rúbrica.
 
-Siguiente: `git switch paso-3-tests`
+Siguiente: `git switch paso-4-comportamiento-lista`
