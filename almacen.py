@@ -18,7 +18,7 @@ class AlmacenEnMemoria(Almacen):
         self.guardadas: list[Partida] = []
 
     def guardar(self, partidas: list[Partida]) -> None:
-        raise NotImplementedError("Paso 4: comportamiento")
+        self.guardadas = list(partidas)  # una copia de cómo está la lista ahora
 
 
 class AlmacenCsv(Almacen):

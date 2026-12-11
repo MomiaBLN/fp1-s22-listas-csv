@@ -12,20 +12,27 @@ class Registro:
 
     def __len__(self) -> int:
         """Cuántas partidas válidas hay en la lista."""
-        raise NotImplementedError("Paso 4: comportamiento")
+        return len(self._partidas)
 
     def registrar(self, jugador: str, puntos: str, duracion: str) -> bool:
         """Valida lo dictado y lo añade solo si cumple las normas. Devuelve si se ha añadido."""
-        raise NotImplementedError("Paso 4: comportamiento")
+        try:
+            partida = Partida.desde_texto(jugador, puntos, duracion)
+        except ValueError:
+            self.descartadas += 1  # no cumple las normas: se descarta y el programa sigue
+            return False
+        self._partidas.append(partida)
+        return True
 
     def top(self, n: int = 3) -> list[Partida]:
         """Las n partidas con más puntos, de mayor a menor. En empate, la que llegó antes."""
-        raise NotImplementedError("Paso 4: comportamiento")
+        # sorted es estable: si dos partidas empatan, conserva el orden en que llegaron.
+        return sorted(self._partidas, key=lambda p: p.puntos, reverse=True)[:n]
 
     def de_jugador(self, jugador: str) -> list[Partida]:
         """Las partidas de un jugador, en orden de llegada."""
-        raise NotImplementedError("Paso 4: comportamiento")
+        return [p for p in self._partidas if p.jugador == jugador]
 
     def cerrar(self) -> None:
         """Al salir del programa: guarda todas las partidas en el almacén."""
-        raise NotImplementedError("Paso 4: comportamiento")
+        self._almacen.guardar(self._partidas)
