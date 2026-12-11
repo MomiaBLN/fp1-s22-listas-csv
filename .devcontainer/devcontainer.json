@@ -1,0 +1,16 @@
+{
+  "name": "FP1 · S22 · Listas en memoria y CSV",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install --quiet pytest",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"],
+      "settings": {
+        "python.testing.pytestEnabled": true,
+        "python.testing.unittestEnabled": false,
+        "python.testing.pytestArgs": ["tests"],
+        "files.encoding": "utf8"
+      }
+    }
+  }
+}
